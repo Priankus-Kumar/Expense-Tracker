@@ -24,20 +24,45 @@
                     </nav>
                 </div>
                 <div class="box-2">
-                     <div class="totalamount">
+                    <div class="totalamount">
                         <p>Total Amount</p>
-                        <p>$15999</p>
-                     </div>
-                     <div class="totalexpense">
+                        <p id="totalIncome"></p>
+                    </div>
+                    <div class="totalexpense">
                         <p>Total Expense</p>
-                        <p>-$1300</p>
-                     </div>
+                        <p id="totalExpense"></p>
+                    </div>
                 </div>
-                <div class="box-3"></div>
-                <div class="box-4"></div>
+                <div class="box-3 card">
+                    <h2>Transaction History</h2>
+
+                    <div class="history">
+                        <p class="empty">No transactions yet.</p>
+                    </div>
+                </div>
+
+                <div class="box-4 card-4">
+                    <h2>Add Transaction</h2>
+
+                    <form id="expenseForm">
+                        <input type="text" placeholder="Enter Amount" id="amount" required>
+
+                        <input type="text" placeholder="Enter Description" id="description" required>
+
+                        <select id="type" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+
+                        <button type="submit">Add Transaction</button>
+                        <button type="button" id="resetBtn">Reset</button>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
+    <script src="script.js"></script>
 </body>
 
 </html>

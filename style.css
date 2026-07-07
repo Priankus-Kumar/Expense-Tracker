@@ -155,7 +155,6 @@ section {
 }
 
 .box-1 {
-    background-color: green;
     grid-area: box-1;
     display: flex;
     align-items: center;
@@ -175,7 +174,7 @@ section {
 
 .nav-left {
     font-weight: 900;
-  font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     text-transform: uppercase;
 }
 
@@ -189,7 +188,7 @@ section {
     padding: 5px 20px;
     background-color: rgb(255, 21, 21);
     font-size: 1.4rem;
-    border: 2px solid white;
+    border: 2px solid black;
     font-weight: 600;
     color: white;
     border-radius: 5px;
@@ -231,7 +230,7 @@ section {
     font-weight: 900;
     border: 4px solid red;
     text-align: center;
-        box-shadow: inset 25px 25px 150px red;
+    box-shadow: inset 25px 25px 150px red;
 }
 
 .totalexpense p:nth-child(2) {
@@ -242,11 +241,123 @@ section {
 }
 
 .box-3 {
-    background-color: yellow;
     grid-area: box-3;
 }
 
 .box-4 {
-    background-color: darkblue;
     grid-area: box-4;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card {
+    background: #fff;
+    border: 2px solid black;
+    margin-right: 2rem;
+    margin-left: 4rem;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+}
+.card-4{
+    border: 2px solid black;
+    height: 70%;
+    width: 80%;
+    border-radius: 10px;
+    margin-top: 4rem;
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+
+.history {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.empty {
+    text-align: center;
+    color: gray;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    font-size: 1.3rem;
+}
+
+.income {
+    background: #d4edda;
+    color: #155724;
+    border-left: 6px solid green;
+}
+
+.expense {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 6px solid red;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    font-size: 1.3rem;
+}
+
+.income {
+    background: #d4edda;
+    color: #155724;
+    border-left: 6px solid green;
+}
+
+.expense {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 6px solid red;
+}
+
+#expenseForm button {
+    padding: 12px;
+    background: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: .3s;
+}
+
+#expenseForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#amount,
+#description {
+    font-size: 1.3rem;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 0.6rem 2rem;
+}
+#expenseForm select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    font-size:16px;
 }

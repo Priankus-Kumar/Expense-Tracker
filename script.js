@@ -4,7 +4,6 @@ const signupform = document.querySelector(".Signup-form");
 const loginform = document.querySelector(".login-form");
 
 if (signupform) {
-    
   signupform.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -24,7 +23,7 @@ if (signupform) {
     });
     if (userexist) {
       alert("User already there");
-      console.log("problem")
+      console.log("problem");
       return;
     }
 
@@ -73,3 +72,97 @@ if (loginform) {
     }
   });
 }
+
+const currentUser = JSON.parse(localStorage.getItem("loggeduser"));
+const isMainPage = window.location.pathname.includes("main.html");
+
+if (!currentUser && isMainPage) {
+  window.location.href = "index.html";
+}
+
+// ========================================================
+// main.html
+// ========================================================
+const logout = document.querySelector(".logout");
+const mainform = document.querySelector("#expenseForm");
+const resetBtn = document.querySelector("#resetBtn");
+const amt = document.querySelector("#amount");
+const describe = document.querySelector("#description");
+const typeInput = document.querySelector("#type");
+const history = document.querySelector(".history");
+const totalexpense = document.querySelector("#totalExpense");
+const totalincome = document.querySelector("#totalIncome");
+
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+function displaytransaction() {
+  if (!history) return;
+
+  history.innerHTML = "";
+  if (transactions.length === 0) {
+    history.innerHTML = `<p class="empty">No transactions yet.</p>`;
+    if (totalincome) totalincome.textContent = "₹0";
+    if (totalexpense) totalexpense.textContent = "- ₹0";
+    return;
+  }
+
+  let income = 0;
+  let expense = 0;
+
+  transactions.forEach((element) => {
+    const div = document.createElement("div");
+    div.classList.add("transaction");
+    div.classList.add(element.type);
+
+    div.innerHTML = `
+      <span>${element.describe}</span>
+      <span>${element.type === "income" ? "+" : "-"} ₹${element.amt}</span>
+    `;
+
+    history.appendChild(div);
+
+    if (element.type === "income") {
+      income += Number(element.amt);
+    } else {
+      expense += Number(element.amt);
+    }
+  });
+
+  if (totalincome) totalincome.textContent = "₹" + income;
+  if (totalexpense) totalexpense.textContent = "- ₹" + expense;
+}
+
+if (mainform) {
+  mainform.addEventListener("submit", function (element) {
+    element.preventDefault();
+
+    const newTransaction = {
+      amt: Number(amt.value),
+      describe: describe.value.trim(),
+      type: typeInput.value,
+    };
+
+    transactions.push(newTransaction);
+    localStorage.setItem("transactions", JSON.stringify(transactions));
+    displaytransaction();
+    mainform.reset();
+  });
+}
+
+if (resetBtn) {
+  resetBtn.addEventListener("click", function () {
+    transactions = [];
+    localStorage.removeItem("transactions");
+    displaytransaction();
+    if (mainform) mainform.reset();
+  });
+}
+
+if (logout) {
+  logout.addEventListener("click", function () {
+    localStorage.removeItem("loggeduser");
+    window.location.href = "./index.html";
+  });
+}
+
+displaytransaction();
