@@ -166,3 +166,25 @@ if (logout) {
 }
 
 displaytransaction();
+
+
+// =================================
+// dark theme
+// =================================
+const light=document.querySelector(".ri-contrast-2-line")
+const dark=document.querySelector(".ri-contrast-2-fill")
+const main=document.querySelector(".theme")
+
+light.addEventListener("click",function(){
+  dark.style.display="block"
+  light.style.display="none"
+  main.style.backgroundColor="#1E1F26"
+  main.style.color="white"
+})
+
+dark.addEventListener("click",function(){
+   dark.style.display="none"
+  light.style.display="block"
+  main.style.backgroundColor="white"
+  main.style.color="black"
+})
